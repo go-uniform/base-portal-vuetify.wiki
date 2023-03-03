@@ -31,6 +31,7 @@ export interface UserRole {
   createdAt: Date;
 }
 ```
+_**Note** that we export the model for public reference/consumption._
 
 ## Define The Repository
 
@@ -126,6 +127,7 @@ repository.bulkActions = [
 ```
 
 ### Export Repository Definition
+We need to export the repository for public reference/consumption, this is so that other code routines may import our newly created repository for their own usage.
 ```
 export const userRoles = repository;
 ```
