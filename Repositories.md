@@ -1,14 +1,13 @@
-# Overview
 Our repository is a central interface, or set of functions, through which our domain entity records may be stored and managed. We have standardized this interface in order to make components and pages highly reusable to maximize Rapid Application Development (RAD) principles.
 
-## Define The Entity Name
+# Define The Entity Name
 The entity name is used internally when referencing any meta data pertaining to the given entity like language translation key phrases.
 This is simply the name of the entity in camel casing, for example `User Roles` would have an entity name of `userRoles`.
 ```
 const entity = 'userRoles';
 ```
 
-## Define The Entity Slug
+# Define The Entity Slug
 The entity slug is used externally when calling the server-side RestFul API endpoint.
 This is simply the name of the entity in kebab casing, for example `User Roles` would have an entity slug of `user-roles`.
 **Note** that the RestFul API must abide to our Uniform API Standard Definition in order to work correctly.
