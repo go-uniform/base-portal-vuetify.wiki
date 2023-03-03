@@ -10,10 +10,10 @@ const entity = 'userRoles';
 # Define The Entity Slug
 The entity slug is used externally when calling the server-side RestFul API endpoint.
 This is simply the name of the entity in kebab casing, for example `User Roles` would have an entity slug of `user-roles`.
-**Note** that the RestFul API must abide to our Uniform API Standard Definition in order to work correctly.
 ```
 const slug = 'user-roles';
 ```
+> The RestFul API must abide to our Uniform API Standard Definition in order to work correctly.
 
 # Define The Entity Model
 The entity model is used to encapsulate the data of individual entity records.
@@ -30,7 +30,7 @@ export interface UserRole {
   createdAt: Date;
 }
 ```
-_**Note** that we export the model for public reference/consumption._
+> We export the model for public reference and consumption.
 
 # Define The Repository
 
@@ -40,7 +40,7 @@ const repository = new Repository<UserRole>(slug, {}, {});
 
 ## Define Fields
 Though we have defined an entity model, we still need to define the specifics for each of the fields within that entity model (expect for `id`, `modifiedAt`, `createdAt` which are included by default). So the below will try to guide you through the basics of field definitions, but do read up more on this subject since there are way more advanced field definition possibilities than what we have outlined in the below examples.
-_**Note** that this is where the magic of the system really happens, without field definitions the system doesn't know how to handle your entity at all. So do take time to ensure that these field definitions are correct as they are the basis of your entity going forward._
+> This is where the magic of the system really happens, without field definitions the system doesn't know how to handle your entity at all. So do take time to ensure that these field definitions are correct as they are the basis of your entity going forward.
 
 ### Example Enumeration Field
 An enumeration field limits a users value to only a select few predefined values, which is the backbone of structured information. Using this type of field often will result in very well structured data. Here you can see we define a field called `status` which is limited to a value of either `pending`, `approved` or `rejected`.
