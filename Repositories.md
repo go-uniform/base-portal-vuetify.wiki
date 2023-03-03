@@ -21,7 +21,7 @@ The entity model is used to encapsulate the data of individual entity records.
 It should normally have at least `id: string`, `modifiedAt: Date` and `createdAt: Date` fields.
 All fields must use camel casing for the naming convention, and types must be defined for each field.
 ```
-export interface IUserRole {
+export interface UserRole {
   id: string;
   status: string;
   name: string;
@@ -32,5 +32,81 @@ export interface IUserRole {
 }
 ```
 
-## Define Repository Interface
-<what is the standard structure of a the repository models>
+## Define Repository
+
+```
+const repository = new Repository<UserRole>(slug, {}, {});
+```
+
+### Define Repository Fields
+
+#### Example Enumeration Field
+```
+repository.addField('status', {
+  type: EnumValueType.Enumeration,
+  defaultValue: 'pending',
+  values: [
+    'pending',
+    'approved',
+    'rejected',
+  ]
+});
+```
+#### Example Text Field
+```
+repository.addField('name', {
+  type: EnumValueType.Text,
+});
+```
+#### Example TextArea Field
+```
+repository.addField('description', {
+  type: EnumValueType.TextArea,
+  optional: true,
+});
+```
+
+#### Example Boolean Field
+```
+repository.addField('super', {
+  type: EnumValueType.Boolean,
+  hint: `$vuetify.${entity}.hints.super`,
+});
+```
+
+#### Example Attributes Field
+```
+repository.addField('permissions', {
+  type: EnumValueType.Attributes,
+  attributeRepository: permissions,
+});
+```
+
+### Set Headers
+```
+repository.setHeaders([
+  'status',
+  'name',
+  'description',
+  'super',
+  {
+    fieldKey: 'createdAt',
+    align: EnumHeaderAlign.End,
+  },
+]);
+```
+
+### Add Sections
+```
+repository.addSection(
+    new Section(`$vuetify.${entity}.sections.general`, [
+      'id',
+      'status',
+      'name',
+      'description',
+      'super',
+      'modifiedAt',
+      'createdAt',
+    ])
+);
+```
