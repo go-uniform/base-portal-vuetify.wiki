@@ -98,7 +98,7 @@ repository.setHeaders([
 ]);
 ```
 
-## Add Sections
+## Define Sections
 ```
 repository.addSection(
     new Section(`$vuetify.${entity}.sections.general`, [
