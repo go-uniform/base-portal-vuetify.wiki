@@ -1,4 +1,4 @@
-# Repositories
+# Overview
 Our repository is a central interface, or set of functions, through which our domain entity records may be stored and managed. We have standardized this interface in order to make components and pages highly reusable to maximize Rapid Application Development (RAD) principles.
 
 ## Define Entity Name
