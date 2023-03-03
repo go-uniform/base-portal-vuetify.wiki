@@ -84,7 +84,7 @@ repository.addField('permissions', {
 });
 ```
 
-## Define Headers
+## Define The Headers
 ```
 repository.setHeaders([
   'status',
@@ -98,7 +98,7 @@ repository.setHeaders([
 ]);
 ```
 
-## Define Sections
+## Define The Sections
 ```
 repository.addSection(
     new Section(`$vuetify.${entity}.sections.general`, [
@@ -113,7 +113,7 @@ repository.addSection(
 );
 ```
 
-## Define Custom Bulk Actions
+## Define The Custom Bulk Actions
 ```
 repository.bulkActions = [
   {
@@ -125,7 +125,7 @@ repository.bulkActions = [
 ];
 ```
 
-## Export Repository Definition
+## Export The Repository Definition
 We need to export the repository for public reference/consumption, this is so that other code routines may import our newly created repository for their own usage.
 ```
 export const userRoles = repository;
