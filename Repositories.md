@@ -110,3 +110,20 @@ repository.addSection(
     ])
 );
 ```
+
+### Define Custom Bulk Actions
+```
+repository.bulkActions = [
+  {
+    color: 'error',
+    icon: 'mdi-delete',
+    title: '$vuetify.entityList.delete',
+    key: 'delete'
+  }
+];
+```
+
+### Export Repository Definition
+```
+export const userRoles = repository;
+```
