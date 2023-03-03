@@ -15,7 +15,7 @@ This is simply the name of the entity in kebab casing, for example `User Roles` 
 const slug = 'user-roles';
 ```
 
-## Define The Entity Model
+# Define The Entity Model
 The entity model is used to encapsulate the data of individual entity records.
 It should normally have at least `id: string`, `modifiedAt: Date` and `createdAt: Date` fields.
 All fields must use camel casing for the naming convention, and types must be defined for each field.
@@ -32,15 +32,15 @@ export interface UserRole {
 ```
 _**Note** that we export the model for public reference/consumption._
 
-## Define The Repository
+# Define The Repository
 
 ```
 const repository = new Repository<UserRole>(slug, {}, {});
 ```
 
-### Add Fields
+## Define Fields
 
-#### Example Enumeration Field
+### Example Enumeration Field
 ```
 repository.addField('status', {
   type: EnumValueType.Enumeration,
@@ -53,14 +53,14 @@ repository.addField('status', {
 });
 ```
 
-#### Example Text Field
+### Example Text Field
 ```
 repository.addField('name', {
   type: EnumValueType.Text,
 });
 ```
 
-#### Example TextArea Field
+### Example TextArea Field
 ```
 repository.addField('description', {
   type: EnumValueType.TextArea,
@@ -68,7 +68,7 @@ repository.addField('description', {
 });
 ```
 
-#### Example Boolean Field
+### Example Boolean Field
 ```
 repository.addField('super', {
   type: EnumValueType.Boolean,
@@ -76,7 +76,7 @@ repository.addField('super', {
 });
 ```
 
-#### Example Attributes Field
+### Example Attributes Field
 ```
 repository.addField('permissions', {
   type: EnumValueType.Attributes,
@@ -84,7 +84,7 @@ repository.addField('permissions', {
 });
 ```
 
-### Set Headers
+## Define Headers
 ```
 repository.setHeaders([
   'status',
@@ -98,7 +98,7 @@ repository.setHeaders([
 ]);
 ```
 
-### Add Sections
+## Add Sections
 ```
 repository.addSection(
     new Section(`$vuetify.${entity}.sections.general`, [
@@ -113,7 +113,7 @@ repository.addSection(
 );
 ```
 
-### Define All Custom Bulk Actions
+## Define Custom Bulk Actions
 ```
 repository.bulkActions = [
   {
@@ -125,7 +125,7 @@ repository.bulkActions = [
 ];
 ```
 
-### Export Repository Definition
+## Export Repository Definition
 We need to export the repository for public reference/consumption, this is so that other code routines may import our newly created repository for their own usage.
 ```
 export const userRoles = repository;
