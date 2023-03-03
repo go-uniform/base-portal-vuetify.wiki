@@ -1,4 +1,4 @@
-Our repository is a central interface, or set of functions, through which our domain entity records may be stored and managed. We have standardized this interface in order to make components and pages highly reusable to maximize Rapid Application Development (RAD) principles.
+A repository is a central interface, or set of functions, through which domain entity records may be managed. In uniform we have standardized this interface in order to make components and pages highly reusable in order to maximize Rapid Application Development (RAD) principles.
 
 # Define The Entity Name
 The entity name is used internally when referencing any meta data pertaining to the given entity like language translation key phrases.
